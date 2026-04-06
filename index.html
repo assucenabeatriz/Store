@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assucena Beatriz | Beauty & Style</title>
+    <meta name="description" content="Assucena Beatriz - Produtos de beleza feminina. Em breve! Coming soon!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #B22234;
+            --red-dark: #8B1A2B;
+            --red-light: #D4394B;
+            --gold: #D4A853;
+            --gold-light: #E8C97A;
+            --gold-dark: #B8922E;
+            --cream: #FFF8F0;
+            --dark: #1A1014;
+            --text-light: #F5E6D3;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(178, 34, 52, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(212, 168, 83, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(178, 34, 52, 0.1) 0%, transparent 50%);
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-up 8s infinite;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 7s; }
+        .particle:nth-child(2) { left: 25%; animation-delay: 1.5s; animation-duration: 9s; }
+        .particle:nth-child(3) { left: 40%; animation-delay: 3s; animation-duration: 6s; }
+        .particle:nth-child(4) { left: 55%; animation-delay: 0.5s; animation-duration: 8s; }
+        .particle:nth-child(5) { left: 70%; animation-delay: 2s; animation-duration: 10s; }
+        .particle:nth-child(6) { left: 85%; animation-delay: 4s; animation-duration: 7s; }
+        .particle:nth-child(7) { left: 15%; animation-delay: 5s; animation-duration: 9s; }
+        .particle:nth-child(8) { left: 60%; animation-delay: 1s; animation-duration: 6.5s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 3.5s; animation-duration: 8.5s; }
+        .particle:nth-child(10) { left: 35%; animation-delay: 2.5s; animation-duration: 7.5s; }
+
+        @keyframes float-up {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.2; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* Logo / Brand */
+        .brand {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .brand-icon {
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 20px;
+        }
+
+        .brand h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .brand .tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+
+        /* Photo section */
+        .photo-section {
+            margin: 35px 0;
+            position: relative;
+        }
+
+        .photo-frame {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--gold-light), var(--red), var(--gold));
+            position: relative;
+            animation: glow-pulse 4s ease-in-out infinite;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 168, 83, 0.3);
+            animation: spin-slow 20s linear infinite;
+        }
+
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: -16px;
+            right: -16px;
+            bottom: -16px;
+            border-radius: 50%;
+            border: 1px dashed rgba(212, 168, 83, 0.15);
+            animation: spin-slow 30s linear infinite reverse;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 168, 83, 0.2), 0 0 60px rgba(178, 34, 52, 0.1); }
+            50% { box-shadow: 0 0 30px rgba(212, 168, 83, 0.4), 0 0 80px rgba(178, 34, 52, 0.2); }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--red-dark), var(--red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Divider */
+        .divider {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 5px auto 30px;
+        }
+
+        /* Coming soon message */
+        .message {
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .lang-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 1px solid rgba(212, 168, 83, 0.3);
+            color: var(--gold);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .lang-btn:hover {
+            border-color: var(--gold);
+            background: rgba(212, 168, 83, 0.1);
+        }
+
+        .lang-btn.active:hover {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+        }
+
+        .coming-soon {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .coming-soon .highlight {
+            background: linear-gradient(135deg, var(--red-light), var(--red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: rgba(245, 230, 211, 0.7);
+            margin-bottom: 35px;
+        }
+
+        /* Contact buttons */
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .contact-btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #128C7E, #25D366);
+            color: white;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc, #29B6F6);
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 136, 204, 0.3);
+        }
+
+        .btn-telegram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0, 136, 204, 0.4);
+        }
+
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            opacity: 0.4;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Decorative elements */
+        .deco-line-left, .deco-line-right {
+            position: fixed;
+            top: 0;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, rgba(212,168,83,0.1), transparent);
+            z-index: 0;
+        }
+        .deco-line-left { left: 5%; }
+        .deco-line-right { right: 5%; }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1.2s ease-out forwards;
+            opacity: 0;
+        }
+
+        .fade-in-delay-1 { animation-delay: 0.3s; }
+        .fade-in-delay-2 { animation-delay: 0.6s; }
+        .fade-in-delay-3 { animation-delay: 0.9s; }
+        .fade-in-delay-4 { animation-delay: 1.2s; }
+        .fade-in-delay-5 { animation-delay: 1.5s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-btn {
+                width: 220px;
+                justify-content: center;
+            }
+            .photo-frame {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* Hidden class for language toggle */
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="deco-line-left"></div>
+    <div class="deco-line-right"></div>
+
+    <div class="container">
+        <!-- Brand -->
+        <div class="brand fade-in">
+            <div class="brand-icon"></div>
+            <h1>Assucena<br>Beatriz</h1>
+            <div class="tagline">Beauty & Style</div>
+        </div>
+
+        <!-- Photo -->
+        <div class="photo-section fade-in fade-in-delay-1">
+            <div class="photo-frame">
+                <!-- Replace 'assucena.jpg' with the actual photo filename -->
+                <img src="assucena.jpg" alt="Assucena Beatriz"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">AB</div>
+            </div>
+        </div>
+
+        <div class="divider fade-in fade-in-delay-2"></div>
+
+        <!-- Message -->
+        <div class="message fade-in fade-in-delay-3">
+            <!-- Language Toggle -->
+            <div class="lang-toggle">
+                <button class="lang-btn active" onclick="switchLang('pt')" id="btn-pt">PT</button>
+                <button class="lang-btn" onclick="switchLang('en')" id="btn-en">EN</button>
+            </div>
+
+            <!-- Portuguese -->
+            <div id="lang-pt">
+                <div class="coming-soon">
+                    Em breve, um novo espa&ccedil;o de <span class="highlight">beleza</span> para voc&ecirc;
+                </div>
+                <p class="description">
+                    Estamos preparando uma sele&ccedil;&atilde;o especial de produtos de beleza feminina,
+                    escolhidos com carinho para realçar a sua beleza natural.
+                    Fique ligada &mdash; novidades incr&iacute;veis est&atilde;o chegando!
+                </p>
+            </div>
+
+            <!-- English -->
+            <div id="lang-en" class="hidden">
+                <div class="coming-soon">
+                    A new <span class="highlight">beauty</span> destination is coming soon
+                </div>
+                <p class="description">
+                    We're curating a special selection of women's beauty products,
+                    handpicked to enhance your natural beauty.
+                    Stay tuned &mdash; amazing things are on the way!
+                </p>
+            </div>
+
+            <!-- Contact Buttons -->
+            <div class="contact-buttons fade-in fade-in-delay-4">
+                <a href="#" class="contact-btn btn-whatsapp" id="whatsapp-link">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    WhatsApp
+                </a>
+                <a href="#" class="contact-btn btn-telegram" id="telegram-link">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    Telegram
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer fade-in fade-in-delay-5">
+            <p>&copy; 2026 Assucena Beatriz &mdash; Beauty & Style</p>
+        </div>
+    </div>
+
+    <script>
+        function switchLang(lang) {
+            const ptContent = document.getElementById('lang-pt');
+            const enContent = document.getElementById('lang-en');
+            const btnPt = document.getElementById('btn-pt');
+            const btnEn = document.getElementById('btn-en');
+
+            if (lang === 'pt') {
+                ptContent.classList.remove('hidden');
+                enContent.classList.add('hidden');
+                btnPt.classList.add('active');
+                btnEn.classList.remove('active');
+            } else {
+                enContent.classList.remove('hidden');
+                ptContent.classList.add('hidden');
+                btnEn.classList.add('active');
+                btnPt.classList.remove('active');
+            }
+        }
+
+        // To set WhatsApp and Telegram links, update these:
+        // document.getElementById('whatsapp-link').href = 'https://wa.me/YOURNUMBER';
+        // document.getElementById('telegram-link').href = 'https://t.me/YOURUSERNAME';
+    </script>
+</body>
+</html>
